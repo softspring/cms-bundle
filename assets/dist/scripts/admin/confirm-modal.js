@@ -1,5 +1,8 @@
-import {Modal} from 'bootstrap';
+import {getBootstrap} from '../bootstrap.js';
 import {registerFeature,addTargetEventListener} from '../tools.js';
+
+// Load Bootstrap now: the admin templates use its data API (data-bs-toggle).
+getBootstrap();
 
 registerFeature('admin_confirm_modal', _init);
 
@@ -39,10 +42,12 @@ function decodeMessage(encoded) {
 function confirmModalLink(title, message, confirmButton, confirmButtonType, cancelButton, url) {
     const modalId = createModal(title, message, confirmButton, confirmButtonType, cancelButton, url);
     const modalDiv = document.getElementById(modalId);
-    const modal = new Modal(modalDiv, {
-        keyboard: false
+    getBootstrap().then(({Modal}) => {
+        const modal = new Modal(modalDiv, {
+            keyboard: false
+        });
+        modal.show();
     });
-    modal.show();
 }
 
 function createModal(title, message, confirmButton, confirmButtonType, cancelButton, url=null) {

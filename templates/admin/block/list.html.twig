@@ -1,5 +1,6 @@
 {% trans_default_domain 'sfs_cms_admin' %}
 {% extends '@SfsCms/admin_layout.html.twig' %}
+{% form_theme filterForm '@SfsComponents/forms/admin-horizontal.html.twig' %}
 
 {% block title %}{{ 'admin_blocks.list.meta.title'|trans }}{% endblock %}
 

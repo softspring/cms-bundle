@@ -3,6 +3,7 @@
 import {filterCurrentFilterElements} from './filter-preview.js';
 import {getCollectionLastIndex} from '@softspring/collection-form-type/scripts/collection-form-type.js';
 import {registerFeature, showAlert} from '@softspring/cms-bundle/scripts/tools.js';
+import {getBootstrap} from '@softspring/cms-bundle/scripts/bootstrap.js';
 
 registerFeature('admin_content_edit_modules', _init);
 
@@ -148,7 +149,7 @@ function _init() {
             return;
         }
 
-        modalPromise ??= import('bootstrap').then(({Modal}) => Modal.getOrCreateInstance(prototypesModal));
+        modalPromise ??= getBootstrap().then(({Modal}) => Modal.getOrCreateInstance(prototypesModal));
         modalPromise.then((modal) => modal.hide()).catch(() => {
             moduleSelectionLocked = false;
         });

@@ -372,8 +372,16 @@ admin_page:
             version1.label: "Version 1"
             version2.label: "Version 2"
         actions:
-            submit.button: "Comaprar"
+            submit.button: "Comparar"
             cancel.button: "Cancelar"
+
+    diff.meta.title: "Comparar versiones de %name%"
+    read.actions.unpublish.link: "Despublicar"
+    read.actions.unpublish.confirm: "¿Seguro que quieres despublicar esta página?"
+    version_info.compiled.pre_compile_content_info: "El contenido precompilado tiene errores"
+    versions.actions.diff.denied: "No tienes permiso para comparar versiones"
+    versions.actions.import_version.denied: "No tienes permiso para importar versiones"
+    versions.actions.cleanup_versions.denied: "No tienes permiso para limpiar versiones"
 
 admin_content:
     form:

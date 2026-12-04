@@ -3,6 +3,7 @@
 import {filterCurrentFilterElements} from './filter-preview.js';
 import {getCollectionLastIndex} from '../../../../../../collection-form-type/assets/dist/collection-form-type.js';
 import {registerFeature, showAlert} from '../../tools.js';
+import {getBootstrap} from '../../bootstrap.js';
 
 registerFeature('admin_content_edit_modules', _init);
 
@@ -148,7 +149,7 @@ function _init() {
             return;
         }
 
-        modalPromise ??= import('bootstrap').then(({Modal}) => Modal.getOrCreateInstance(prototypesModal));
+        modalPromise ??= getBootstrap().then(({Modal}) => Modal.getOrCreateInstance(prototypesModal));
         modalPromise.then((modal) => modal.hide()).catch(() => {
             moduleSelectionLocked = false;
         });

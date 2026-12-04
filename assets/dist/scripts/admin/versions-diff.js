@@ -1,5 +1,3 @@
-import { diff } from 'jsondiffpatch';
-import * as jsondiffpatchHtml from 'jsondiffpatch/formatters/html';
 import {registerFeature} from '../tools.js';
 
 registerFeature('admin_versions_diff', _init);
@@ -7,23 +5,34 @@ registerFeature('admin_versions_diff', _init);
 /* global version1 */
 /* global version2 */
 
-function _init() {
+async function _init() {
     const target = document.getElementById('json-diff');
 
-    if (!target || version1 === undefined || version2 === undefined) {
+    if (!target || typeof version1 === 'undefined' || typeof version2 === 'undefined') {
         return;
     }
 
-    /* eslint-disable no-import-assign */
-    jsondiffpatchHtml.config = {
-        propertyOrder: (names) => names // Key
-    };
-    /* eslint-enable no-import-assign */
+    // Load jsondiffpatch only on the diff page: the other admin pages do not need it.
+    let diff, format;
+    try {
+        [{diff}, {format}] = await Promise.all([
+            import('jsondiffpatch'),
+            import('jsondiffpatch/formatters/html'),
+        ]);
+    } catch (error) {
+        console.error('The versions diff needs the "jsondiffpatch" package.', error);
+        target.innerHTML = `
+            <div class="ui negative message alert alert-danger">
+                <p>The versions diff is not available: the "jsondiffpatch" package is missing.</p>
+            </div>
+        `;
+        return;
+    }
 
     const delta = diff(version1, version2);
 
     if (delta) {
-        const html = jsondiffpatchHtml.format(delta, version1);
+        const html = format(delta, version1);
         target.innerHTML = html;
     } else {
         target.innerHTML = `

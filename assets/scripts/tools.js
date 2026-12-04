@@ -1,3 +1,4 @@
+import {getBootstrap} from './bootstrap.js';
 // import {Alert} from 'bootstrap';
 
 HTMLElement.prototype.showElement = function () {
@@ -108,7 +109,7 @@ function showAlert(message, type = 'info', durationMs = 1000, alertContainerSele
 }
 
 async function hideAlert(alertDiv) {
-    const { Alert } = await import('bootstrap');
+    const { Alert } = await getBootstrap();
     const bsAlert = new Alert(alertDiv); // Initialize the Bootstrap Alert object
     bsAlert.close(); // Call the .close() method
 }

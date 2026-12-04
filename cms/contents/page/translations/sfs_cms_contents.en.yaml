@@ -376,6 +376,14 @@ admin_page:
             submit.button: "Compare"
             cancel.button: "Cancel"
 
+    diff.meta.title: "Compare versions of %name%"
+    read.actions.unpublish.link: "Unpublish"
+    read.actions.unpublish.confirm: "Are you sure to unpublish this page?"
+    version_info.compiled.pre_compile_content_info: "The pre-compiled content has errors"
+    versions.actions.diff.denied: "You are not allowed to compare versions"
+    versions.actions.import_version.denied: "You are not allowed to import versions"
+    versions.actions.cleanup_versions.denied: "You are not allowed to clean up versions"
+
 admin_content:
     form:
         sections:
