@@ -4,7 +4,7 @@ admin:
 module_buttons:
     up.title: "Move module up"
     down.title: "Move module down"
-    delete.title: "Delete module"
+    remove.title: "Delete module"
     duplicate.title: "Duplicate module"
     copy.title: "Copy module"
 
