@@ -8,6 +8,7 @@ use Softspring\CmsBundle\DependencyInjection\Compiler\AddTwigNamespacesPass;
 use Softspring\CmsBundle\DependencyInjection\Compiler\AliasDoctrineEntityManagerPass;
 use Softspring\CmsBundle\DependencyInjection\Compiler\EsiCacheStrategyPass;
 use Softspring\CmsBundle\DependencyInjection\Compiler\InjectWebDebugToolbarListenerPass;
+use Softspring\CmsBundle\DependencyInjection\Compiler\RemoveDuplicatedStringLoaderExtensionPass;
 use Softspring\CmsBundle\DependencyInjection\Compiler\ResolveDoctrineTargetEntityPass;
 use Softspring\CmsBundle\DependencyInjection\Compiler\SortTwigNamespaceTemplatesPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -35,6 +36,7 @@ class SfsCmsBundle extends Bundle
         $container->addCompilerPass(new AddTwigNamespacesPass());
         $container->addCompilerPass(new AddCollectionTranslationsPass());
         $container->addCompilerPass(new EsiCacheStrategyPass());
+        $container->addCompilerPass(new RemoveDuplicatedStringLoaderExtensionPass(), priority: 100);
         $container->addCompilerPass(new SortTwigNamespaceTemplatesPass(), priority: -100);
     }
 
