@@ -1,6 +1,7 @@
 {% trans_default_domain 'sfs_cms_contents' %}
 
 {% extends '@SfsCms/admin_layout.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
 
 {% block title %}{{ ('admin_'~content_type~'.diff.meta.title')|trans({'%name%':content_entity.name}) }}{% endblock %}
 
