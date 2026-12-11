@@ -24,7 +24,7 @@
         "@softspring/polymorphic-form-type": "*"
     },
     "devDependencies": {
-        "@eslint/js": "^9.11.1",
+        "@eslint/js": "^10.0.1",
         "eslint": "^8.57.1",
         "globals": "^15.9.0",
         "sass": "^1.77.8",
