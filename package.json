@@ -25,7 +25,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^9.11.1",
-        "eslint": "^8.57.1",
+        "eslint": "^10.16.0",
         "globals": "^15.9.0",
         "sass": "^1.77.8",
         "@softspring/collection-form-type": "file:./../vendor/softspring/collection-form-type",
